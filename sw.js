@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'cubiio2-pwa:' + scope.href + ':';
-const cacheName = prefix + '389baf1578400c75130254cbd63e6cd71e4ee8f7f46217abe82152939c26cfd3';
+const cacheName = prefix + '5bb86b471bee8e8335b1a8d7015739b17370dbde62152477ab58e53d0ccf92aa';
 const shell = new URL('index.html', scope).href;
 const assets = ['index.html', 'help/index.html', 'app.webmanifest', 'register.js', 'icon-192.png', 'icon-512.png']
   .map(path => new URL(path, scope).href);
