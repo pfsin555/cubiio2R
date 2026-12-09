@@ -1,31 +1,41 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'cubiio2-pwa:' + scope.href + ':';
-const cacheName = prefix + '5bb86b471bee8e8335b1a8d7015739b17370dbde62152477ab58e53d0ccf92aa';
+const cacheName = prefix + '85d93713c9daf09ebeedc41422ee7d9bc6451bff2c00ccb81cb0e45df5f630c7';
 const shell = new URL('index.html', scope).href;
-const assets = ['index.html', 'help/index.html', 'app.webmanifest', 'register.js', 'icon-192.png', 'icon-512.png']
-  .map(path => new URL(path, scope).href);
+const assets = ["index.html","app.webmanifest","icon-192.png","icon-512.png","help/index.html","register.js"].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
     .then(cache => cache.addAll(assets.map(url => new Request(url, { cache: 'reload' }))))
     .then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(names => Promise.all(
     names.filter(name => name.startsWith(prefix) && name !== cacheName)
       .map(name => caches.delete(name))
   )).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', event => {
-  const { request } = event;
+  const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  const path = url.origin + url.pathname;
-  if (request.mode === 'navigate' && (path === scope.href || path === shell)) {
-    event.respondWith(fetch(request).catch(async () => (await caches.open(cacheName)).match(shell)));
-  } else if (assets.includes(path)) {
-    event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(path)) || fetch(request)));
-  }
+  if (url.origin !== scope.origin) return;
+  const asset = url.origin + url.pathname;
+  const isShell = request.mode === 'navigate' && (asset === scope.href || asset === shell);
+  if (!isShell && !assets.includes(asset)) return;
+  const key = isShell ? shell : asset;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    try {
+      const response = await fetch(request, { cache: 'no-store' });
+      if (response.ok && response.type === 'basic') {
+        event.waitUntil(cache.put(key, response.clone()).catch(() => {}));
+      }
+      return response;
+    } catch (error) {
+      const cached = await cache.match(key);
+      if (cached) return cached;
+      throw error;
+    }
+  })());
 });
