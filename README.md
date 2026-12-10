@@ -1,9 +1,5 @@
 Cubiio2R 韌體更新與初次設定指南 / Firmware Update & Initial Setup Guide
 
-繁體中文 | English
-
-繁體中文
-
 本指南說明如何將 Cubiio2 從原廠韌體更新至 Cubiio2R 韌體，並完成初次 Wi-Fi 設定。
 
 事前準備
@@ -25,7 +21,7 @@ Cubiio2R 韌體更新與初次設定指南 / Firmware Update & Initial Setup Gui
 連線至 Wi-Fi（若 Cubiio2 尚未連上區網 Wi-Fi）：
 在 「將機器連上區網（LAN）」 區塊點擊 「掃描 Wi-Fi」。
 選擇欲連線的 2.4 GHz Wi-Fi 網路，輸入密碼（開放網路留白）後點擊 「連線並儲存」。
-English
+
 
 This guide walks you through updating your Cubiio2 from the factory firmware to Cubiio2R firmware and completing the initial Wi-Fi setup.
 
