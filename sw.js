@@ -1,8 +1,8 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'cubiio2-pwa:' + scope.href + ':';
-const cacheName = prefix + '85d93713c9daf09ebeedc41422ee7d9bc6451bff2c00ccb81cb0e45df5f630c7';
+const cacheName = prefix + '2f47960d76c685e6f8083eb229022b82260e76fdad510427bd6e0937471246d8';
 const shell = new URL('index.html', scope).href;
-const assets = ["index.html","app.webmanifest","icon-192.png","icon-512.png","help/index.html","register.js"].map(path => new URL(path, scope).href);
+const assets = ["index.html","app.webmanifest","icon-192.png","icon-512.png","register.js"].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
